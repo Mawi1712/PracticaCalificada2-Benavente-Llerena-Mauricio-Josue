@@ -1,0 +1,19 @@
+@model IEnumerable<PortalInmobiliario.Models.Visita>
+<h2>Agenda del día</h2>
+<table class="table">
+<thead><tr><th>Inmueble</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr></thead>
+<tbody>
+@foreach(var v in Model){
+<tr>
+  <td>@v.Inmueble?.Titulo</td>
+  <td>@v.FechaInicio</td>
+  <td>@v.FechaFin</td>
+  <td>@v.Estado</td>
+  <td>
+    <form method="post" asp-action="Confirmar" style="display:inline"><input type="hidden" name="id" value="@v.Id" /><button class="btn btn-sm btn-success">Confirmar</button></form>
+    <form method="post" asp-action="Cancelar" style="display:inline"><input type="hidden" name="id" value="@v.Id" /><button class="btn btn-sm btn-danger">Cancelar</button></form>
+  </td>
+</tr>
+}
+</tbody>
+</table>

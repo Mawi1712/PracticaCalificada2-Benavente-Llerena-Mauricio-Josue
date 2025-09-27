@@ -1,0 +1,50 @@
+@model PortalInmobiliario.Models.Inmueble
+@{
+    ViewData["Title"] = "Detalle";
+}
+<h2>@Model.Titulo</h2>
+<div class="row">
+  <div class="col-md-6">
+    <img src="@Model.Imagen" style="width:100%;height:360px;object-fit:cover" />
+  </div>
+  <div class="col-md-6">
+    <dl class="row">
+      <dt class="col-sm-4">Ciudad</dt><dd class="col-sm-8">@Model.Ciudad</dd>
+      <dt class="col-sm-4">Tipo</dt><dd class="col-sm-8">@Model.Tipo</dd>
+      <dt class="col-sm-4">Dormitorios</dt><dd class="col-sm-8">@Model.Dormitorios</dd>
+      <dt class="col-sm-4">Metros</dt><dd class="col-sm-8">@Model.MetrosCuadrados</dd>
+      <dt class="col-sm-4">Precio</dt><dd class="col-sm-8">@Model.Precio</dd>
+    </dl>
+
+    @if (TempData["VisitaOk"] != null) { <div class="alert alert-success">@TempData["VisitaOk"]</div> }
+    @if (TempData["VisitaError"] != null) { <div class="alert alert-danger">@TempData["VisitaError"]</div> }
+    @if (TempData["ReservaOk"] != null) { <div class="alert alert-success">@TempData["ReservaOk"]</div> }
+    @if (TempData["ReservaError"] != null) { <div class="alert alert-danger">@TempData["ReservaError"]</div> }
+
+    @if (User.Identity?.IsAuthenticated ?? false) {
+        <form method="post" asp-controller="Visitas" asp-action="Agendar" class="mb-3">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+            <div class="mb-2">
+                <label>Fecha inicio</label>
+                <input type="datetime-local" name="fechaInicio" class="form-control" required />
+            </div>
+            <div class="mb-2">
+                <label>Fecha fin</label>
+                <input type="datetime-local" name="fechaFin" class="form-control" required />
+            </div>
+            <div class="mb-2">
+                <label>Notas</label>
+                <textarea name="notas" class="form-control"></textarea>
+            </div>
+            <button class="btn btn-success">Agendar visita</button>
+        </form>
+
+        <form method="post" asp-controller="Visitas" asp-action="Reservar">
+            <input type="hidden" name="inmuebleId" value="@Model.Id" />
+            <button class="btn btn-warning">Reservar ahora (48h)</button>
+        </form>
+    } else {
+        <p>Para agendar o reservar <a href="/Identity/Account/Login">inicia sesión</a>.</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,23 @@
+@model IEnumerable<PortalInmobiliario.Models.Inmueble>
+@{
+    ViewData["Title"] = "Panel Broker - Inmuebles";
+}
+<h2>Inmuebles</h2>
+<p><a asp-action="Create" class="btn btn-primary">Nuevo</a></p>
+<table class="table">
+<thead><tr><th>Id</th><th>Codigo</th><th>Titulo</th><th>Activo</th><th></th></tr></thead>
+<tbody>
+@foreach(var i in Model){
+<tr>
+  <td>@i.Id</td><td>@i.Codigo</td><td>@i.Titulo</td><td>@i.Activo</td>
+  <td>
+    <a asp-action="Edit" asp-route-id="@i.Id" class="btn btn-sm btn-secondary">Editar</a>
+    <form method="post" asp-action="ToggleActivo" style="display:inline">
+      <input type="hidden" name="id" value="@i.Id" />
+      <button class="btn btn-sm btn-warning">Toggle Activo</button>
+    </form>
+  </td>
+</tr>
+}
+</tbody>
+</table>

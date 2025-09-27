@@ -1,0 +1,38 @@
+@model IEnumerable<PortalInmobiliario.Models.Inmueble>
+@{
+    ViewData["Title"] = "Catálogo";
+}
+<h2>Catálogo</h2>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-2"><input name="ciudad" class="form-control" placeholder="Ciudad" /></div>
+  <div class="col-md-2">
+    <select name="tipo" class="form-select">
+      <option value="">Tipo...</option>
+      @foreach(var t in Enum.GetValues(typeof(PortalInmobiliario.Models.TipoInmueble))) {
+        <option value="@t">@t</option>
+      }
+    </select>
+  </div>
+  <div class="col-md-2"><input name="precioMin" class="form-control" placeholder="Precio min" /></div>
+  <div class="col-md-2"><input name="precioMax" class="form-control" placeholder="Precio max" /></div>
+  <div class="col-md-2"><input name="dormitorios" class="form-control" placeholder="Dormitorios >= " /></div>
+  <div class="col-md-2"><button class="btn btn-primary">Filtrar</button></div>
+</form>
+
+<div class="row">
+@foreach(var item in Model)
+{
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <img src="@item.Imagen" class="card-img-top" style="height:180px;object-fit:cover" />
+            <div class="card-body">
+                <h5 class="card-title">@item.Titulo</h5>
+                <p class="card-text">@item.Ciudad - @item.Tipo</p>
+                <p class="card-text">S/ @item.Precio</p>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Ver detalle</a>
+            </div>
+        </div>
+    </div>
+}
+</div>
